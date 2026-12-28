@@ -33,7 +33,7 @@ fail() {
 }
 
 version="$("$BIN" --version | sed -n 1p)"
-echo "$version" | grep -q '^VIM - Vi IMproved' || fail "vim --version: $version"
+grep -q '^VIM - Vi IMproved' <<<"$version" || fail "vim --version: $version"
 pass "$version"
 
 # the runtime files are found through $VIM, as the archive is not at the compiled-in prefix
